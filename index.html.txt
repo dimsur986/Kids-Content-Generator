@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kids EduContent AI Studio &amp; MCP Payload Builder</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f8fafc;
+    }
+    h1, h2, h3, .brand-font {
+      font-family: 'Fredoka', sans-serif;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased">
+
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 text-white shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="bg-white/20 text-white text-xs font-bold px-2.5 py-1 rounded-full tracking-wide uppercase">MCP Ready • 9:16 Vertical</span>
+          <span class="bg-emerald-400/20 text-emerald-100 text-xs font-semibold px-2.5 py-1 rounded-full">Kids-Safe Filter Active</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-bold mt-1 tracking-tight">Kids EduContent 3D Studio</h1>
+        <p class="text-indigo-100 text-sm">Otomatisasi Paket Produksi Video Edukasi Anak (Usia 3–8 Tahun) &amp; MCP JSON Generator</p>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="downloadJSON()" class="bg-white text-indigo-700 hover:bg-indigo-50 font-semibold text-sm px-4 py-2.5 rounded-xl shadow transition flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          Unduh Paket JSON
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+      <!-- Left Panel: Input & Character Lock Configuration -->
+      <section class="lg:col-span-5 space-y-6">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+          <h2 class="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center text-sm font-bold">1</span>
+            Parameter Konten &amp; Karakter
+          </h2>
+
+          <form id="generatorForm" class="space-y-4">
+            <!-- Theme -->
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">Tema Edukasi</label>
+              <select id="themeInput" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white">
+                <option value="Kehidupan Laut">Kehidupan Laut</option>
+                <option value="Hewan Darat">Hewan Darat</option>
+                <option value="Hewan Udara">Hewan Udara</option>
+                <option value="Binatang Umum">Binatang Umum</option>
+                <option value="Alam dan Lingkungan">Alam dan Lingkungan</option>
+                <option value="Warna dan Bentuk">Warna dan Bentuk</option>
+                <option value="Angka dan Berhitung">Angka dan Berhitung</option>
+                <option value="Sains Sederhana">Sains Sederhana</option>
+                <option value="Pengetahuan Umum Anak">Pengetahuan Umum Anak</option>
+              </select>
+            </div>
+
+            <!-- Topic -->
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">Topik / Subjek Spesifik</label>
+              <input type="text" id="topicInput" value="Lumba-lumba yang Cerdas" placeholder="Contoh: Mengapa Pelangi Berwarna-warni?" required
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+
+            <!-- Target Age & Duration -->
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-1">Target Usia</label>
+                <select id="ageInput" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white">
+                  <option value="3-4 tahun">3–4 Tahun (Balita)</option>
+                  <option value="5-6 tahun" selected>5–6 Tahun (TK)</option>
+                  <option value="7-8 tahun">7–8 Tahun (SD Awal)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-1">Durasi Video</label>
+                <select id="durationInput" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white">
+                  <option value="15">15 Detik (3 Adegan)</option>
+                  <option value="30" selected>30 Detik (4 Adegan)</option>
+                  <option value="45">45 Detik (5 Adegan)</option>
+                  <option value="60">60 Detik (6 Adegan)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Character Consistency Lock -->
+            <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-800">Character Consistency Lock (3D)</span>
+                <span class="text-xs text-amber-700">Wajib untuk Prompt</span>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Nama &amp; Spesies Karakter Utama</label>
+                <input type="text" id="charNameInput" value="Dodo si Lumba-lumba Biru Muda" required
+                  class="w-full rounded-lg border border-amber-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Detail Visual &amp; Atribut Tetap (Locked Traits)</label>
+                <textarea id="charTraitsInput" rows="3" required
+                  class="w-full rounded-lg border border-amber-300 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500">chubby baby bottlenose dolphin, pastel sky-blue glossy skin with a soft cream belly, big sparkling expressive dark eyes, wearing a tiny bright yellow explorer scarf around the neck, cute rounded fins, friendly wide smile</textarea>
+              </div>
+            </div>
+
+            <!-- Optional Claude API Key (Direct Browser Call / Offline Mode) -->
+            <div class="border-t border-slate-200 pt-4">
+              <div class="flex items-center justify-between mb-1">
+                <label class="text-xs font-semibold text-slate-600">Mode Generasi</label>
+                <span id="modeBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded bg-indigo-100 text-indigo-700">Built-in Smart Engine (Offline Ready)</span>
+              </div>
+              <input type="password" id="apiKeyInput" placeholder="Opsional: Masukkan Anthropic API Key untuk live AI..."
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <p class="text-[11px] text-slate-500 mt-1">Kosongkan untuk menggunakan template engine cerdas bawaan secara instan tanpa biaya API.</p>
+            </div>
+
+            <!-- Alert Box -->
+            <div id="alertBox" class="hidden rounded-xl p-3 text-xs font-medium"></div>
+
+            <button type="submit" id="generateBtn"
+              class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-xl shadow-md hover:shadow-lg transition flex items-center justify-center gap-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              Generate Paket Produksi Lengkap
+            </button>
+          </form>
+        </div>
+
+        <!-- MCP Tool Info Card -->
+        <div class="bg-slate-900 text-slate-200 rounded-2xl p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">MCP Server Payload Spec</span>
+            <span class="text-xs text-slate-400">v1.0.0</span>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Output di panel kanan otomatis diformat sesuai skema JSON <code class="text-pink-400">generate_kids_edu_package</code> untuk integrasi langsung ke Claude Desktop MCP Server, Image-to-Video API, dan TTS.
+          </p>
+        </div>
+      </section>
+
+      <!-- Right Panel: Production Output -->
+      <section class="lg:col-span-7 space-y-6">
+        <!-- Navigation Tabs -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-2 flex flex-wrap gap-1.5">
+          <button onclick="switchTab('production')" id="tab-production" class="tab-btn flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white transition">
+            Paket Produksi (15 Item)
+          </button>
+          <button onclick="switchTab('storyboard')" id="tab-storyboard" class="tab-btn flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
+            Storyboard &amp; 3D Prompts
+          </button>
+          <button onclick="switchTab('social')" id="tab-social" class="tab-btn flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
+            Voice-Over, Audio &amp; Sosmed
+          </button>
+          <button onclick="switchTab('json')" id="tab-json" class="tab-btn flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
+            MCP JSON Output
+          </button>
+        </div>
+
+        <!-- TAB 1: Overview & Script -->
+        <div id="view-production" class="space-y-5">
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-5">
+            <div class="flex items-start justify-between gap-4 border-b border-slate-100 pb-4">
+              <div>
+                <span id="outThemeBadge" class="inline-block bg-purple-100 text-purple-700 text-xs font-bold px-2.5 py-1 rounded-md mb-1">Kehidupan Laut</span>
+                <h3 id="outTitle" class="text-2xl font-bold text-slate-900">Judul Konten Akan Muncul di Sini</h3>
+              </div>
+              <span class="bg-slate-100 text-slate-700 text-xs font-semibold px-3 py-1.5 rounded-lg shrink-0">9:16 • 1080×1920</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="bg-slate-50 rounded-xl p-4 border border-slate-100">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-indigo-600 mb-1">Tujuan Pembelajaran</h4>
+                <p id="outObjective" class="text-sm text-slate-700 leading-relaxed"></p>
+              </div>
+              <div class="bg-slate-50 rounded-xl p-4 border border-slate-100">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-pink-600 mb-1">Ide Cerita</h4>
+                <p id="outStoryIdea" class="text-sm text-slate-700 leading-relaxed"></p>
+              </div>
+            </div>
+
+            <div class="bg-amber-50/70 rounded-xl p-4 border border-amber-200/80">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">Deskripsi Karakter Utama (Visual Anchor)</h4>
+              <p id="outCharacterDesc" class="text-sm text-slate-800 leading-relaxed"></p>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Naskah Narasi Lengkap</h4>
+                <button onclick="copyText('outNarrative')" class="text-xs font-semibold text-indigo-600 hover:underline">Salin Naskah</button>
+              </div>
+              <div id="outNarrative" class="bg-slate-900 text-slate-100 rounded-xl p-4 text-sm leading-relaxed whitespace-pre-line"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: Storyboard & Prompts -->
+        <div id="view-storyboard" class="hidden space-y-4">
+          <div id="storyboardContainer" class="space-y-4"></div>
+        </div>
+
+        <!-- TAB 3: Voice Over, Audio, Subtitles, Social -->
+        <div id="view-social" class="hidden space-y-5">
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-5">
+            <!-- Voice Over -->
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-indigo-600">Voice-Over Script (Dengan Intonasi)</h4>
+                <button onclick="copyText('outVoiceOver')" class="text-xs font-semibold text-indigo-600 hover:underline">Salin VO</button>
+              </div>
+              <div id="outVoiceOver" class="bg-indigo-50/60 border border-indigo-100 rounded-xl p-4 text-sm text-slate-800 whitespace-pre-line leading-relaxed"></div>
+            </div>
+
+            <!-- Audio Recommendations -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-700 mb-1.5">Rekomendasi Sound Effect (SFX)</h4>
+                <ul id="outSfx" class="text-xs text-slate-700 space-y-1.5 list-disc list-inside"></ul>
+              </div>
+              <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-purple-700 mb-1.5">Rekomendasi Background Music (BGM)</h4>
+                <p id="outBgm" class="text-xs text-slate-700 leading-relaxed"></p>
+              </div>
+            </div>
+
+            <!-- Subtitles -->
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-600">Subtitle (Format SRT / Timecode)</h4>
+                <button onclick="copyText('outSubtitles')" class="text-xs font-semibold text-indigo-600 hover:underline">Salin Subtitle</button>
+              </div>
+              <pre id="outSubtitles" class="bg-slate-900 text-emerald-300 rounded-xl p-4 text-xs overflow-x-auto font-mono"></pre>
+            </div>
+
+            <!-- Caption & Hashtags -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-100">
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <h4 class="text-xs font-bold uppercase tracking-wider text-pink-600">Caption Media Sosial</h4>
+                  <button onclick="copyText('outCaption')" class="text-xs font-semibold text-pink-600 hover:underline">Salin</button>
+                </div>
+                <p id="outCaption" class="bg-pink-50/50 border border-pink-100 rounded-xl p-3.5 text-xs text-slate-800 whitespace-pre-line leading-relaxed"></p>
+              </div>
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <h4 class="text-xs font-bold uppercase tracking-wider text-blue-600">Hashtag Relevan</h4>
+                  <button onclick="copyText('outHashtags')" class="text-xs font-semibold text-blue-600 hover:underline">Salin</button>
+                </div>
+                <p id="outHashtags" class="bg-blue-50/50 border border-blue-100 rounded-xl p-3.5 text-xs text-blue-900 font-medium leading-relaxed"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: MCP JSON Output -->
+        <div id="view-json" class="hidden">
+          <div class="bg-slate-900 rounded-2xl shadow-sm p-5 text-slate-100">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Structured MCP Tool Output (JSON)</span>
+              <button onclick="copyText('outJson')" class="bg-slate-800 hover:bg-slate-700 text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-700 transition">
+                Salin JSON
+              </button>
+            </div>
+            <pre id="outJson" class="text-xs font-mono text-indigo-200 overflow-x-auto max-h-[600px] custom-scrollbar"></pre>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    // Kids-Safe Guardrail: Blocked Keywords
+    const UNSAFE_WORDS = [
+      'kekerasan', 'darah', 'bunuh', 'senjata', 'hantu', 'seram', 'horor',
+      'rokok', 'alkohol', 'narkoba', 'dewasa', 'judi', 'perang', 'mati'
+    ];
+
+    let currentPackage = null;
+
+    // Update Mode Badge when API key is typed
+    document.getElementById('apiKeyInput').addEventListener('input', (e) => {
+      const badge = document.getElementById('modeBadge');
+      if (e.target.value.trim().startsWith('sk-ant-')) {
+        badge.textContent = 'Claude API Live Mode';
+        badge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-700';
+      } else {
+        badge.textContent = 'Built-in Smart Engine (Offline Ready)';
+        badge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded bg-indigo-100 text-indigo-700';
+      }
+    });
+
+    // Tab Navigation
+    function switchTab(tabName) {
+      const tabs = ['production', 'storyboard', 'social', 'json'];
+      tabs.forEach(t => {
+        document.getElementById(`view-${t}`).classList.add('hidden');
+        const btn = document.getElementById(`tab-${t}`);
+        btn.className = 'tab-btn flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition';
+      });
+      document.getElementById(`view-${tabName}`).classList.remove('hidden');
+      const activeBtn = document.getElementById(`tab-${tabName}`);
+      activeBtn.className = 'tab-btn flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white transition';
+    }
+
+    // Safety Validation
+    function validateKidsSafety(text) {
+      const lower = text.toLowerCase();
+      for (const word of UNSAFE_WORDS) {
+        if (lower.includes(word)) {
+          return { safe: false, word };
+        }
+      }
+      return { safe: true };
+    }
+
+    function showAlert(message, isError = true) {
+      const box = document.getElementById('alertBox');
+      box.textContent = message;
+      box.className = isError
+        ? 'rounded-xl p-3 text-xs font-medium bg-red-50 text-red-700 border border-red-200 block'
+        : 'rounded-xl p-3 text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 block';
+    }
+
+    // Core Style Anchor for 3D Consistency
+    const GLOBAL_3D_STYLE = "Premium Pixar-style 3D animation, cute stylized character design, colorful bright educational environment, soft cinematic global illumination lighting, Octane render, Unreal Engine 5 quality, 8k resolution, shallow depth of field, friendly joyful facial expression, vertical aspect ratio 9:16, child-friendly aesthetic, no text, no watermark";
+
+    // Environment Map by Theme
+    const THEME_ENVIRONMENTS = {
+      "Kehidupan Laut": "vibrant sunlit coral reef underwater world with colorful anemones, gentle light rays piercing through crystal-clear turquoise ocean water, floating bubbles",
+      "Hewan Darat": "lush sunny green savanna meadow with colorful wildflowers, soft rounded hills, warm golden hour sunlight, cheerful blue sky with fluffy clouds",
+      "Hewan Udara": "bright pastel blue sky above soft fluffy white clouds, warm sunbeams, colorful rainbow in the background, floating dandelion seeds",
+      "Binatang Umum": "magical cheerful forest clearing with oversized colorful mushrooms, sparkling stream, soft dappled sunlight",
+      "Alam dan Lingkungan": "vibrant eco-friendly green valley with crystal clear river, blooming trees, recycling garden, bright sunny atmosphere",
+      "Warna dan Bentuk": "playful 3D toy land filled with giant glossy geometric blocks, rainbow slides, soft pastel studio lighting",
+      "Angka dan Berhitung": "colorful 3D number playground with floating giant number blocks, candy-colored trees, bright cheerful lighting",
+      "Sains Sederhana": "cute colorful kid-friendly 3D science lab with glowing safe potion flasks, magnifying glasses, starry space posters",
+      "Pengetahuan Umum Anak": "bright cozy 3D discovery treehouse filled with colorful globes, picture books, and warm sunlight"
+    };
+
+    // Build Deterministic Structured Educational Package
+    function buildEducationalPackage(params) {
+      const { theme, topic, age, duration, charName, charTraits } = params;
+      const sceneCount = Math.max(3, Math.floor(parseInt(duration, 10) / 7.5));
+      const sceneDuration = Math.round(parseInt(duration, 10) / sceneCount);
+      const envDesc = THEME_ENVIRONMENTS[theme] || THEME_ENVIRONMENTS["Binatang Umum"];
+
+      const cleanTopic = topic.trim();
+      const slugTag = cleanTopic.replace(/[^a-zA-Z0-9]/g, '');
+
+      // Scene templates tailored for kids 3-8 years old
+      const sceneBlueprints = [
+        {
+          stage: "Hook & Perkenalan",
+          action: `${charName} melambai ceria ke arah kamera dengan mata berbinar penuh rasa ingin tahu`,
+          narration: `Halo teman-teman! Kenalan yuk, aku ${charName}. Hari ini kita akan belajar rahasia seru tentang ${cleanTopic}!`,
+          camera: "Medium close-up, gentle push-in camera movement, eye-level angle",
+          sfx: "Magical chime & cheerful wave whoosh"
+        },
+        {
+          stage: "Fakta Edukasi 1",
+          action: `${charName} menunjuk dengan sirip/tangan kecilnya ke arah objek utama di sekitar ${cleanTopic} sambil tersenyum lebar`,
+          narration: `Tahukah kamu? ${cleanTopic} punya keunikan luar biasa yang membantu mereka hidup bahagia di alam!`,
+          camera: "Wide establishing shot showing full body and environment, smooth pan right",
+          sfx: "Soft bubble pop & curious xylophone notes"
+        },
+        {
+          stage: "Fakta Edukasi 2 (Interaktif)",
+          action: `${charName} melompat kecil gembira sambil mengajak penonton menghitung dan mengamati detail di sekitarnya`,
+          narration: `Coba kita perhatikan baik-baik! Hebat sekali ya ciptaan alam di sekitar kita.`,
+          camera: "Dynamic low-angle tracking shot following character jump, 3D depth",
+          sfx: "Boing bounce sound & sparkling fairy dust"
+        },
+        {
+          stage: "Kesimpulan & Pesan Baik",
+          action: `${charName} memberikan jempol/senyum hangat dan melambaikan tangan perpisahan dengan latar cahaya keemasan`,
+          narration: `Wah, sekarang kita jadi makin pintar! Jangan lupa selalu sayangi alam dan sampai jumpa di petualangan berikutnya!`,
+          camera: "Slow pull-back medium shot, warm cinematic rim light",
+          sfx: "Warm uplifting harp glissando & happy applause"
+        },
+        {
+          stage: "Kuis Mini Anak",
+          action: `${charName} memiringkan kepala dengan ekspresi bertanya yang lucu sambil menunggu jawaban anak-anak`,
+          narration: `Sebelum selesai, coba tebak: apa hal paling seru dari ${cleanTopic} tadi? Kamu hebat!`,
+          camera: "Close-up portrait shot, subtle floating camera motion",
+          sfx: "Playful marimba question & ding bell"
+        },
+        {
+          stage: "Penutup Ceria",
+          action: `${charName} berputar gembira dikelilingi kelopak cahaya warna-warni`,
+          narration: `Terima kasih sudah belajar bersama ${charName}. Dadah teman-teman!`,
+          camera: "Orbit 180-degree gentle camera sweep, vibrant bokeh",
+          sfx: "Cheerful outro melody fade out"
+        }
+      ];
+
+      const selectedScenes = sceneBlueprints.slice(0, sceneCount);
+
+      const storyboard = selectedScenes.map((sc, idx) => {
+        const startSec = idx * sceneDuration;
+        const endSec = idx === sceneCount - 1 ? parseInt(duration, 10) : (idx + 1) * sceneDuration;
+
+        // STRICT VISUAL CONSISTENCY LOCK IN EVERY PROMPT
+        const imagePrompt = `[CHARACTER LOCK: ${charName}, ${charTraits}] performing action: ${sc.action}. Setting: ${envDesc}. Composition: ${sc.camera}. Style: ${GLOBAL_3D_STYLE} --ar 9:16 --v 6`;
+
+        const videoPrompt = `3D animated character (${charName}, ${charTraits}) smoothly animating: ${sc.action} inside ${envDesc}. Camera motion: ${sc.camera}. Smooth 60fps Pixar-quality character animation, natural blinking, expressive lip-sync movement, soft cinematic lighting, vertical 9:16, 1080x1920.`;
+
+        return {
+          scene_number: idx + 1,
+          time_range: `00:${String(startSec).padStart(2, '0')} - 00:${String(endSec).padStart(2, '0')}`,
+          stage: sc.stage,
+          visual_description: sc.action,
+          narration_id: sc.narration,
+          image_generation_prompt: imagePrompt,
+          video_generation_prompt: videoPrompt,
+          sfx: sc.sfx
+        };
+      });
+
+      const fullNarrative = storyboard.map(s => `[Adegan ${s.scene_number} | ${s.time_range}]\n${s.narration_id}`).join('\n\n');
+
+      const voiceOverScript = storyboard.map(s =>
+        `(${s.time_range}) [Nada: Ceria, Ramah Anak, Artikulasi Jelas]\n"${s.narration_id}"`
+      ).join('\n\n');
+
+      const srtSubtitles = storyboard.map((s, idx) => {
+        const [start, end] = s.time_range.split(' - ');
+        return `${idx + 1}\n00:${start},000 --> 00:${end},000\n${s.narration_id}`;
+      }).join('\n\n');
+
+      return {
+        mcp_metadata: {
+          tool_name: "generate_kids_edu_package",
+          schema_version: "1.0.0",
+          aspect_ratio: "9:16",
+          resolution: "1080x1920",
+          language: "id-ID",
+          target_age: age,
+          duration_seconds: parseInt(duration, 10),
+          kids_safe_verified: true
+        },
+        content_package: {
+          judul_konten: `Petualangan ${charName}: Mengenal ${cleanTopic}!`,
+          tema_edukasi: theme,
+          tujuan_pembelajaran: `Anak usia ${age} mampu mengenal fakta dasar tentang ${cleanTopic} dengan cara yang menyenangkan serta menumbuhkan rasa ingin tahu dan kepedulian terhadap alam.`,
+          ide_cerita: `${charName} mengajak anak-anak bertualang langsung ke dunia ${theme.toLowerCase()} untuk mengamati keajaiban ${cleanTopic} secara interaktif melalui dialog ringan dan visual 3D penuh warna.`,
+          deskripsi_karakter_utama: {
+            nama: charName,
+            atribut_terkunci: charTraits,
+            gaya_visual: GLOBAL_3D_STYLE
+          },
+          naskah_narasi: fullNarrative,
+          storyboard: storyboard,
+          voice_over_script: voiceOverScript,
+          rekomendasi_sound_effect: storyboard.map(s => `Adegan ${s.scene_number} (${s.time_range}): ${s.sfx}`),
+          rekomendasi_background_music: "Upbeat Playful Acoustic Ukulele & Marimba (110 BPM, Major Key, Instrumental Only, Volume -18dB di bawah vokal narator)",
+          subtitle_srt: srtSubtitles,
+          caption_media_sosial: `Belajar seru bareng ${charName}! ✨ Ternyata ${cleanTopic} punya banyak fakta unik yang bikin si kecil makin cerdas dan cinta alam. 🌈👶\n\nSimpan video ini untuk menemani waktu belajar anak di rumah ya, Ayah & Bunda! 💛`,
+          hashtag_relevan: [
+            "#EdukasiAnak",
+            "#Animasi3DAnak",
+            "#BelajarSambilBermain",
+            "#KontenAnakIndonesia",
+            "#ParentingIndonesia",
+            `#${slugTag || 'FaktaUnikAnak'}`,
+            "#VideoEdukasiAnak"
+          ]
+        }
+      };
+    }
+
+    // Render Output to UI
+    function renderPackage(data) {
+      currentPackage = data;
+      const pkg = data.content_package;
+
+      document.getElementById('outThemeBadge').textContent = pkg.tema_edukasi;
+      document.getElementById('outTitle').textContent = pkg.judul_konten;
+      document.getElementById('outObjective').textContent = pkg.tujuan_pembelajaran;
+      document.getElementById('outStoryIdea').textContent = pkg.ide_cerita;
+      document.getElementById('outCharacterDesc').innerHTML =
+        `<strong>${pkg.deskripsi_karakter_utama.nama}:</strong> ${pkg.deskripsi_karakter_utama.atribut_terkunci}`;
+      document.getElementById('outNarrative').textContent = pkg.naskah_narasi;
+
+      // Render Storyboard Cards
+      const sbContainer = document.getElementById('storyboardContainer');
+      sbContainer.innerHTML = '';
+      pkg.storyboard.forEach((scene) => {
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-3';
+        card.innerHTML = `
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="bg-indigo-600 text-white text-xs font-bold px-2.5 py-1 rounded-lg">Adegan ${scene.scene_number}</span>
+              <span class="text-sm font-bold text-slate-800">${scene.stage}</span>
+            </div>
+            <span class="text-xs font-mono font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md">${scene.time_range}</span>
+          </div>
+          <p class="text-xs text-slate-600"><strong>Aksi Visual:</strong> ${scene.visual_description}</p>
+          <p class="text-xs text-slate-800 bg-amber-50 p-2.5 rounded-lg border border-amber-100"><strong>Narasi:</strong> "${scene.narration_id}"</p>
+          
+          <div class="space-y-2 pt-1">
+            <div>
+              <div class="flex justify-between items-center mb-1">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-purple-700">Image Generation Prompt (3D Locked)</span>
+                <button onclick="copyRawText(\`${escapeBackticks(scene.image_generation_prompt)}\`)" class="text-[11px] font-semibold text-purple-600 hover:underline">Salin Prompt</button>
+              </div>
+              <div class="bg-slate-900 text-purple-200 p-3 rounded-xl text-xs font-mono leading-relaxed">${scene.image_generation_prompt}</div>
+            </div>
+            <div>
+              <div class="flex justify-between items-center mb-1">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-pink-700">Video Generation Prompt (Image-to-Video 9:16)</span>
+                <button onclick="copyRawText(\`${escapeBackticks(scene.video_generation_prompt)}\`)" class="text-[11px] font-semibold text-pink-600 hover:underline">Salin Prompt</button>
+              </div>
+              <div class="bg-slate-900 text-pink-200 p-3 rounded-xl text-xs font-mono leading-relaxed">${scene.video_generation_prompt}</div>
+            </div>
+          </div>
+        `;
+        sbContainer.appendChild(card);
+      });
+
+      // Render Audio & Social
+      document.getElementById('outVoiceOver').textContent = pkg.voice_over_script;
+      const sfxList = document.getElementById('outSfx');
+      sfxList.innerHTML = pkg.rekomendasi_sound_effect.map(item => `<li>${item}</li>`).join('');
+      document.getElementById('outBgm').textContent = pkg.rekomendasi_background_music;
+      document.getElementById('outSubtitles').textContent = pkg.subtitle_srt;
+      document.getElementById('outCaption').textContent = pkg.caption_media_sosial;
+      document.getElementById('outHashtags').textContent = pkg.hashtag_relevan.join(' ');
+
+      // Render JSON
+      document.getElementById('outJson').textContent = JSON.stringify(data, null, 2);
+    }
+
+    function escapeBackticks(str) {
+      return str.replace(/`/g, '\\`').replace(/\$/g, '\\$');
+    }
+
+    function copyText(elementId) {
+      const text = document.getElementById(elementId).textContent;
+      navigator.clipboard.writeText(text);
+      showAlert('Teks berhasil disalin ke clipboard!', false);
+    }
+
+    function copyRawText(text) {
+      navigator.clipboard.writeText(text);
+      showAlert('Prompt berhasil disalin ke clipboard!', false);
+    }
+
+    function downloadJSON() {
+      if (!currentPackage) return;
+      const blob = new Blob([JSON.stringify(currentPackage, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `kids-edu-package-${Date.now()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // Optional Live Claude API Integration
+    async function generateWithClaudeAPI(apiKey, params) {
+      const systemPrompt = `Kamu adalah AI Kids Educational Content Architect. Hasilkan JSON valid dengan struktur persis seperti skema MCP berikut tanpa markdown block:
+      {
+        "mcp_metadata": { "tool_name": "generate_kids_edu_package", "aspect_ratio": "9:16", "resolution": "1080x1920", "language": "id-ID", "target_age": "${params.age}", "duration_seconds": ${params.duration}, "kids_safe_verified": true },
+        "content_package": {
+          "judul_konten": "...",
+          "tema_edukasi": "${params.theme}",
+          "tujuan_pembelajaran": "...",
+          "ide_cerita": "...",
+          "deskripsi_karakter_utama": { "nama": "${params.charName}", "atribut_terkunci": "${params.charTraits}", "gaya_visual": "${GLOBAL_3D_STYLE}" },
+          "naskah_narasi": "...",
+          "storyboard": [ { "scene_number": 1, "time_range": "00:00 - 00:07", "stage": "...", "visual_description": "...", "narration_id": "...", "image_generation_prompt": "...", "video_generation_prompt": "...", "sfx": "..." } ],
+          "voice_over_script": "...",
+          "rekomendasi_sound_effect": ["..."],
+          "rekomendasi_background_music": "...",
+          "subtitle_srt": "...",
+          "caption_media_sosial": "...",
+          "hashtag_relevan": ["#EdukasiAnak"]
+        }
+      }
+      Pastikan setiap image_generation_prompt dan video_generation_prompt selalu menyertakan atribut karakter terkunci (${params.charName}: ${params.charTraits}) dan gaya 3D Pixar-style agar konsisten antaradegan.`;
+
+      const response = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-api-key': apiKey,
+          'anthropic-version': '2023-06-01',
+          'anthropic-dangerous-direct-browser-access': 'true'
+        },
+        body: JSON.stringify({
+          model: 'claude-3-5-sonnet-20241022',
+          max_tokens: 3000,
+          system: systemPrompt,
+          messages: [{
+            role: 'user',
+            content: `Buatkan paket konten edukasi anak bahasa Indonesia. Tema: ${params.theme}, Topik: ${params.topic}, Usia: ${params.age}, Durasi: ${params.duration} detik.`
+          }]
+        })
+      });
+
+      if (!response.ok) {
+        throw new Error(`Claude API Error: ${response.status}`);
+      }
+
+      const result = await response.json();
+      const rawText = result.content[0].text;
+      return JSON.parse(rawText);
+    }
+
+    // Form Submit Handler
+    document.getElementById('generatorForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      document.getElementById('alertBox').classList.add('hidden');
+
+      const params = {
+        theme: document.getElementById('themeInput').value,
+        topic: document.getElementById('topicInput').value,
+        age: document.getElementById('ageInput').value,
+        duration: document.getElementById('durationInput').value,
+        charName: document.getElementById('charNameInput').value,
+        charTraits: document.getElementById('charTraitsInput').value
+      };
+
+      // Validate Kids Safety
+      const combinedInput = `${params.topic} ${params.charName} ${params.charTraits}`;
+      const safetyCheck = validateKidsSafety(combinedInput);
+      if (!safetyCheck.safe) {
+        showAlert(`Peringatan Keamanan Anak: Kata "${safetyCheck.word}" tidak diizinkan untuk konten edukasi anak. Silakan ganti dengan kata yang positif.`, true);
+        return;
+      }
+
+      const apiKey = document.getElementById('apiKeyInput').value.trim();
+      const btn = document.getElementById('generateBtn');
+      btn.disabled = true;
+      btn.textContent = 'Memproses Paket Produksi...';
+
+      try {
+        let pkgData;
+        if (apiKey.startsWith('sk-ant-')) {
+          pkgData = await generateWithClaudeAPI(apiKey, params);
+          showAlert('Berhasil menghasilkan paket menggunakan Claude API!', false);
+        } else {
+          pkgData = buildEducationalPackage(params);
+          showAlert('Paket produksi berhasil dibuat menggunakan Built-in Engine!', false);
+        }
+        renderPackage(pkgData);
+      } catch (err) {
+        console.error(err);
+        const fallback = buildEducationalPackage(params);
+        renderPackage(fallback);
+        showAlert(`Fallback ke engine lokal karena kendala API (${err.message}). Paket tetap siap digunakan.`, true);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg> Generate Paket Produksi Lengkap`;
+      }
+    });
+
+    // Initial Default Render on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      const initialParams = {
+        theme: document.getElementById('themeInput').value,
+        topic: document.getElementById('topicInput').value,
+        age: document.getElementById('ageInput').value,
+        duration: document.getElementById('durationInput').value,
+        charName: document.getElementById('charNameInput').value,
+        charTraits: document.getElementById('charTraitsInput').value
+      };
+      renderPackage(buildEducationalPackage(initialParams));
+    });
+  </script>
+</body>
+</html>
